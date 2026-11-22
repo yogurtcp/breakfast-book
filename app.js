@@ -30,7 +30,7 @@
       thatsPortions: (n, k) => `That makes about ${n} portions (≈ ${k} kcal total).`,
       kcal: "kcal",
       kcalLine: (p, tot, n) => `≈ ${p} kcal per serving · ${tot} kcal total (${n} servings)`,
-      kcalNote: "Calories are estimates from standard values for each ingredient (raw or dry weight). Optional ingredients aren't included.",
+      kcalNote: "Calories are estimates from standard values for each ingredient (raw or dry weight). Optional ingredients show their calories with a + in grey and aren't included in the total.",
       stepsNote: (n, f) => `Amounts written in the steps are for ${n} servings. Multiply them by ${f}.`,
       optional: "optional",
       addMissing: (n) => `Add ${n} missing to shopping list`,
@@ -82,7 +82,7 @@
       thatsPortions: (n, k) => `זה מספיק לבערך ${n} מנות (≈ ${k} קק״ל בסך הכול).`,
       kcal: "קק״ל",
       kcalLine: (p, tot, n) => `≈ ${p} קק״ל למנה · ${tot} קק״ל בסך הכול (${n} מנות)`,
-      kcalNote: "הקלוריות הן הערכה לפי ערכים תזונתיים סטנדרטיים לכל מצרך (במשקל גולמי או יבש). מצרכים שאינם חובה לא נכללים.",
+      kcalNote: "הקלוריות הן הערכה לפי ערכים תזונתיים סטנדרטיים לכל מצרך (במשקל גולמי או יבש). מצרכים שאינם חובה מופיעים באפור עם + ולא נכללים בסך הכול.",
       stepsNote: (n, f) => `הכמויות שכתובות בשלבי ההכנה הן ל-${n} מנות. הכפילו אותן ב-${f}.`,
       optional: "לא חובה",
       addMissing: (n) => `הוספת ${n} חסרים לרשימת הקניות`,
@@ -402,6 +402,17 @@
   }
   let scale = 1, scaleIng = null;
 
+  // Calories for one ingredient row (after scaling): "120 kcal" + share of the total.
+  function ingKcalHtml(r, id, qen, opt) {
+    const g = gramsOf(id, qen);
+    if (!g) return "";
+    const k = (g * NUTRI[id].kcal / 100) * scale;
+    if (k < 0.5) return "";
+    const shown = k < 5 ? "<5" : k < 100 ? String(Math.round(k / 5) * 5) : (Math.round(k / 10) * 10).toLocaleString("en-US");
+    const total = KCAL[r.id].total * scale;
+    const pct = !opt && total ? Math.round((k / total) * 100) : 0;
+    return `<span class="ing-kcal ${opt ? "opt" : ""}">${opt ? "+" : ""}${shown} ${esc(t("kcal"))}${!opt && pct >= 1 ? `<small>${pct}%</small>` : ""}</span>`;
+  }
   function ingsHtml(r) {
     return r.ingredients.map(([id, qen, qhe, opt]) => {
       const h = has(id);
@@ -410,6 +421,7 @@
       return `<li><button class="ing-toggle ${h ? "have" : ""}" data-ing="${id}">
           <span class="dot">${h ? "✓" : ""}</span>
           <span><b>${esc(ingName(id))}</b> <span class="q ${scale !== 1 ? "scaled" : ""}">· ${esc(q)}</span>${opt ? ` <span class="opt">(${esc(t("optional"))})</span>` : ""}${INGREDIENTS[id].special ? ` <span class="sp">🔎 ${esc(t("specialLbl"))}</span>` : ""}${INGREDIENTS[id].alt ? `<span class="alt">↔ ${esc(t("orUse"))} ${esc(L(INGREDIENTS[id].alt))}</span>` : ""}</span>
+          ${ingKcalHtml(r, id, qen, opt)}
         </button>${cart}</li>`;
     }).join("");
   }

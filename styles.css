@@ -251,3 +251,9 @@ main { padding: 16px; max-width: 980px; margin: 0 auto; outline: none; }
 /* Calories */
 .kcal-line { margin: 6px 0 2px; font-weight: 600; color: var(--ink); font-size: .92rem; }
 .kcal-note { color: var(--muted); font-size: .8rem; margin: 8px 2px 0; line-height: 1.4; }
+
+/* Per-ingredient calories */
+.ing-toggle > span:nth-child(2) { flex: 1; min-width: 0; }
+.ing-kcal { flex: 0 0 auto; text-align: end; font-size: .8rem; font-weight: 600; white-space: nowrap; color: var(--ink); }
+.ing-kcal small { display: block; color: var(--muted); font-weight: 500; font-size: .72rem; }
+.ing-kcal.opt { color: var(--muted); font-weight: 500; font-style: italic; }
