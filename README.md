@@ -5,8 +5,8 @@ A small, installable web app with healthy breakfast, lunch and dinner recipes in
 **Live app:** https://yogurtcp.github.io/breakfast-book/
 
 ## What it does
-- **Meal picker:** 🌅 Breakfast / ☀️ Lunch / 🌙 Dinner at the top of the recipes tab.
-- **Recipes:** 33 healthy recipes (22 breakfast, 13 lunch, 15 dinner; some fit more than one) from seven cuisines, filterable by cuisine. Each comes with steps and a short "why it's healthy" note.
+- **Meal picker:** 🌅 Breakfast / ☀️ Lunch / 🌙 Dinner / 🥖 Baking / 🥨 Snacks at the top of the recipes tab.
+- **Recipes:** 52 healthy recipes from seven cuisines (some fit more than one meal), filterable by cuisine. Each comes with steps and a short "why it's healthy" note.
   - 🫒 **Mediterranean:** boiled eggs with Israeli salad, shakshuka, green shakshuka, ful, labneh, omelette, avocado and egg toast, scrambled eggs, overnight oats, oatmeal and a yogurt bowl
   - 🇯🇵 **Japanese:** grilled fish with miso soup and rice, natto rice, tamagoyaki
   - 🇨🇳 **Chinese:** millet congee, savory oat congee, tomato and egg stir-fry
@@ -16,6 +16,9 @@ A small, installable web app with healthy breakfast, lunch and dinner recipes in
   - 🇻🇳 **Vietnamese:** quick phở gà (chicken noodle soup)
 - **🔎 Advanced recipes:** any recipe that needs an ingredient you usually won't find in a regular Israeli supermarket (natto, miso, dashi, wakame, kimchi) is labeled *Advanced*, and that ingredient is flagged inside the recipe. The *🛒 Regular supermarket* filter hides them. To flag another ingredient, add `special: true` to it in `data.js`.
 - **Lunch & dinner:** chicken shawarma bowl, sheet-pan salmon, meatballs in tomato sauce, majadra, tuna Niçoise, Turkish lentil soup, chicken stir-fry, chicken teriyaki bowl, bibimbap, chana masala, bún gà. Breakfast dishes that also work later in the day (shakshuka, menemen, phở…) appear there too.
+- **Healthier baking:** whole-wheat banana bread, oat & banana cookies, no-knead spelt loaf, zucchini & feta muffins, carrot & oat muffins, seeded crispbread, whole-wheat za'atar manakish. They show "makes 12 muffins" and calories per piece.
+- **Snacks & dips:** roasted chickpeas, homemade hummus, baba ganoush, edamame, tuna onigiri, chia pudding.
+- **More meals:** okonomiyaki, chraime, Cantonese steamed fish, sabich with baked eggplant, cold soba with tofu, chicken & barley soup.
 - **Supermarket swaps:** ingredients that are hard to find or a hassle in Israel (chicken broth, dashi, miso, gochujang, fish sauce, star anise…) show an *or use:* line with an everyday alternative. Add `alt: { en, he }` to an ingredient in `data.js` to add more.
 - **Adjust amounts:** in any recipe, change the servings with − / +, or enter how much you have of one ingredient (e.g. 1 kg chicken). Every quantity scales to match and it tells you how many portions that makes. Whole items like eggs and garlic cloves round to whole numbers.
 - **Calories:** every recipe shows ≈ kcal per serving (on the card) and in total (in the recipe), calculated from the ingredients using standard values per 100 g (`NUTRI` in `data.js`). Each ingredient row also shows its own calories and share of the total. The numbers follow the amount adjuster. Optional ingredients show their calories in grey with a + and aren't counted in the total. These are estimates.
@@ -71,5 +74,24 @@ Photos are hotlinked from **Wikimedia Commons** under their free licenses (CC0 /
 | Chana masala | [Commons file](https://commons.wikimedia.org/wiki/File:Simple_chana_masala.jpg) | Billjones94 (CC BY-SA 4.0) |
 | Bún gà | [Commons file](https://commons.wikimedia.org/wiki/File:Bun_thit_nuong.jpg) | Lưu Ly (public domain); shows the pork version |
 | Phở gà | [Commons file](https://commons.wikimedia.org/wiki/File:Vietnamese_Pho.jpg) | Nowforever (CC BY-SA 4.0) |
+| Banana bread | [Commons file](https://commons.wikimedia.org/wiki/File:Loaf_of_banana_date_bread_with_a_slice_cut_off.jpg) | Whitney (CC BY 2.0) |
+| Oat & banana cookies | [Commons file](https://commons.wikimedia.org/wiki/File:Banana_and_chocolate_oatmeal_cookies_01.jpg) | Ytha67 (CC BY-SA 4.0); shows a chocolate version |
+| Spelt loaf | [Commons file](https://commons.wikimedia.org/wiki/File:Brown_bread_made_with_dinkel_wheat_and_millet_01.jpg) | Kritzolina (CC BY-SA 4.0) |
+| Zucchini & feta muffins | [Commons file](https://commons.wikimedia.org/wiki/File:Zucchini_Muffins_(3773548211).jpg) | Mack Male (CC BY-SA 2.0) |
+| Carrot & oat muffins | [Commons file](https://commons.wikimedia.org/wiki/File:Carrot_Cake_Muffins_(4135137580).jpg) | Veganbaking.net (CC BY-SA 2.0) |
+| Seeded crispbread | [Commons file](https://commons.wikimedia.org/wiki/File:Kn%C3%A6kbr%C3%B8d_med_gr%C3%A6skarkerner_(4470234162).jpg) | cyclonebill (CC BY-SA 2.0) |
+| Za'atar manakish | [Commons file](https://commons.wikimedia.org/wiki/File:Israeli_zaatar_manakeesh.jpg) | Nsaum75 (CC BY-SA 3.0) |
+| Roasted chickpeas | [Commons file](https://commons.wikimedia.org/wiki/File:Leblebi.jpg) | Physicistjedi (public domain) |
+| Hummus | [Commons file](https://commons.wikimedia.org/wiki/File:Lebanon,_Baalbek,_Lebanese_Hummus.jpg) | Vyacheslav Argenberg (CC BY 4.0) |
+| Baba ganoush | [Commons file](https://commons.wikimedia.org/wiki/File:Baba-Ghannoush.JPG) | Orientalist (public domain) |
+| Edamame | [Commons file](https://commons.wikimedia.org/wiki/File:Edamame_by_mdid.jpg) | mdid (CC BY 2.0) |
+| Tuna onigiri | [Commons file](https://commons.wikimedia.org/wiki/File:Onigiri_001.jpg) | Ocdp (CC0) |
+| Chia pudding | [Commons file](https://commons.wikimedia.org/wiki/File:Chia_pudding_with_coconut_milk_and_berries_(KETO,_LCHF,_Low_Carb,_Gluten_free,_FIT)_-_52774529156.jpg) | Ewelina Podrez-Siama (CC BY 2.0) |
+| Okonomiyaki | [Commons file](https://commons.wikimedia.org/wiki/File:Okonomiyaki_001.jpg) | ume-y (CC BY 2.0) |
+| Chraime | [Commons file](https://commons.wikimedia.org/wiki/File:%D7%A6%D7%9C%D7%97%D7%AA_%D7%97%D7%A8%D7%99%D7%99%D7%9E%D7%94.png) | Bar.levy141 (CC BY-SA 4.0) |
+| Steamed fish | [Commons file](https://commons.wikimedia.org/wiki/File:Ginger_Scallion_Red_Perch_(50-366)_(25058329532).jpg) | Tim Sackton (CC BY-SA 2.0) |
+| Sabich | [Commons file](https://commons.wikimedia.org/wiki/File:Sabich.jpg) | Gilabrand (CC BY-SA 3.0) |
+| Cold soba | [Commons file](https://commons.wikimedia.org/wiki/File:Zaru_soba_by_spinachdip.jpg) | spinachdip (CC BY-SA 2.0) |
+| Chicken & barley soup | [Commons file](https://commons.wikimedia.org/wiki/File:Chicken_Soup_With_Kreplach.jpg) | Yoninah (CC BY 2.5); shows a version with kreplach |
 
 The nutrition notes are general information, not medical advice.

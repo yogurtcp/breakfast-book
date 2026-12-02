@@ -8,8 +8,13 @@
       appTitle: "Breakfast Book",
       tabRecipes: "Recipes", tabPantry: "At home", tabShopping: "Shopping",
       recipesTitle: "Healthy breakfasts",
-      mealBreakfast: "Breakfast", mealLunch: "Lunch", mealDinner: "Dinner",
+      mealBreakfast: "Breakfast", mealLunch: "Lunch", mealDinner: "Dinner", mealBaking: "Baking", mealSnacks: "Snacks",
       title_breakfast: "Healthy breakfasts", title_lunch: "Healthy lunches", title_dinner: "Healthy dinners",
+      title_baking: "Healthier baking", title_snacks: "Snacks & dips",
+      makes: (n, p) => `makes ${n} ${p}`, piecesLbl: "Makes", each: "each",
+      kcalLinePieces: (p, tot, n, name) => `≈ ${p} kcal each · ${tot} kcal total (${n} ${name})`,
+      thatsPieces: (n, name, k) => `That makes about ${n} ${name} (≈ ${k} kcal total).`,
+      stepsNotePieces: (n, name, f) => `Amounts written in the steps are for ${n} ${name}. Multiply them by ${f}.`,
       orUse: "or use:",
       recipesHintEmpty: "Tick what you have under “At home” and recipes will sort by what you can make right now.",
       recipesHint: (n) => `Sorted by what you can make with the ${n} items you have at home.`,
@@ -51,7 +56,7 @@
       movedN: (n) => `Moved ${n} to “At home”`,
       copied: "List copied", confirmClear: "Clear the whole shopping list?",
       install: "Install", aboutTitle: "About",
-      aboutBody: "Healthy breakfasts, lunches and dinners from the Mediterranean, Japan, China, Korea, India, Turkey and Vietnam. They share the eating pattern that keeps coming out on top in nutrition research: vegetables, whole grains, legumes and soy, fish, eggs, nuts and plain dairy, with little added sugar. It's general information, not medical advice.",
+      aboutBody: "Healthy breakfasts, lunches, dinners, baking and snacks from the Mediterranean, Japan, China, Korea, India, Turkey and Vietnam. They share the eating pattern that keeps coming out on top in nutrition research: vegetables, whole grains, legumes and soy, fish, eggs, nuts and plain dairy, with little added sugar. It's general information, not medical advice.",
       installHow: "Install it: on Android/Chrome, use the Install button or the menu → “Install app”. On iPhone, open in Safari → Share → “Add to Home Screen”.",
       offline: "It works offline once it's opened. Your pantry and list are saved on this device only.",
       credits: "Photo credits (Wikimedia Commons)",
@@ -60,8 +65,13 @@
       appTitle: "ספר ארוחות בוקר",
       tabRecipes: "מתכונים", tabPantry: "יש בבית", tabShopping: "קניות",
       recipesTitle: "ארוחות בוקר בריאות",
-      mealBreakfast: "בוקר", mealLunch: "צהריים", mealDinner: "ערב",
+      mealBreakfast: "בוקר", mealLunch: "צהריים", mealDinner: "ערב", mealBaking: "אפייה", mealSnacks: "נשנושים",
       title_breakfast: "ארוחות בוקר בריאות", title_lunch: "ארוחות צהריים בריאות", title_dinner: "ארוחות ערב בריאות",
+      title_baking: "אפייה בריאה יותר", title_snacks: "נשנושים וממרחים",
+      makes: (n, p) => `יוצא ${n} ${p}`, piecesLbl: "כמות", each: "ליחידה",
+      kcalLinePieces: (p, tot, n, name) => `≈ ${p} קק״ל ליחידה · ${tot} קק״ל בסך הכול (${n} ${name})`,
+      thatsPieces: (n, name, k) => `יוצא בערך ${n} ${name} (≈ ${k} קק״ל בסך הכול).`,
+      stepsNotePieces: (n, name, f) => `הכמויות שכתובות בשלבי ההכנה הן ל-${n} ${name}. הכפילו אותן ב-${f}.`,
       orUse: "או:",
       recipesHintEmpty: "סמנו ב״יש בבית״ מה יש לכם, והמתכונים יסודרו לפי מה שאפשר להכין עכשיו.",
       recipesHint: (n) => `ממוין לפי מה שאפשר להכין עם ${n} הפריטים שיש בבית.`,
@@ -103,7 +113,7 @@
       movedN: (n) => `${n} הועברו ל״יש בבית״`,
       copied: "הרשימה הועתקה", confirmClear: "לנקות את כל רשימת הקניות?",
       install: "התקנה", aboutTitle: "אודות",
-      aboutBody: "ארוחות בוקר, צהריים וערב בריאות מהים התיכון, יפן, סין, קוריאה, הודו, טורקיה וויטנאם. המשותף להן הוא דפוס התזונה שחוזר שוב ושוב כמוביל במחקרי תזונה: ירקות, דגנים מלאים, קטניות וסויה, דגים, ביצים, אגוזים ומוצרי חלב טבעיים, עם מעט סוכר מוסף. זה מידע כללי, לא ייעוץ רפואי.",
+      aboutBody: "ארוחות בוקר, צהריים וערב, אפייה ונשנושים בריאים מהים התיכון, יפן, סין, קוריאה, הודו, טורקיה וויטנאם. המשותף להן הוא דפוס התזונה שחוזר שוב ושוב כמוביל במחקרי תזונה: ירקות, דגנים מלאים, קטניות וסויה, דגים, ביצים, אגוזים ומוצרי חלב טבעיים, עם מעט סוכר מוסף. זה מידע כללי, לא ייעוץ רפואי.",
       installHow: "התקנה: באנדרואיד/כרום, לחצו על כפתור ההתקנה או בתפריט ← ״התקנת אפליקציה״. באייפון, פתחו בספארי ← שיתוף ← ״הוסף למסך הבית״.",
       offline: "אחרי פתיחה ראשונה זה עובד גם בלי אינטרנט. מה שיש בבית ורשימת הקניות נשמרים רק במכשיר הזה.",
       credits: "קרדיט לתמונות (ויקישיתוף)",
@@ -137,7 +147,10 @@
   const ingName = (id) => L(INGREDIENTS[id]);
   const has = (id) => state.pantry.includes(id);
   const isFav = (id) => state.favs.includes(id);
-  const MEALS = [["breakfast", "🌅", "mealBreakfast"], ["lunch", "☀️", "mealLunch"], ["dinner", "🌙", "mealDinner"]];
+  const MEALS = [["breakfast", "🌅", "mealBreakfast"], ["lunch", "☀️", "mealLunch"], ["dinner", "🌙", "mealDinner"],
+    ["baking", "🥖", "mealBaking"], ["snacks", "🥨", "mealSnacks"]];
+  // Baked goods count pieces ("makes 12 muffins", kcal each) instead of servings.
+  const yieldTxt = (r, n) => (r.pieces ? "🔢 " + t("makes", n, L(r.pieces)) : "👥 " + t("serves", n));
   const inMeal = (r) => (r.meals || ["breakfast"]).includes(state.meal);
   const heartBtn = (id, cls) =>
     `<button class="${cls} ${isFav(id) ? "on" : ""}" data-fav="${id}" aria-pressed="${isFav(id)}" aria-label="${esc(t("favLabel"))}">${isFav(id) ? "♥" : "♡"}</button>`;
@@ -252,7 +265,7 @@
         <div class="thumb">${imgTag(r, 640)}${pill}${heartBtn(r.id, "heart")}</div>
         <div class="card-body">
           <h3>${esc(L(r.title))}</h3>
-          <div class="meta"><span>${CUISINES[r.cuisine].flag} ${esc(L(CUISINES[r.cuisine]))}</span><span>⏱ ${r.minutes} ${esc(t("min"))}</span><span>👥 ${esc(t("serves", r.serves))}</span><span>🔥 ${round10(KCAL[r.id].perServing)} ${esc(t("kcal"))}</span>${r.tags.includes("advanced") ? `<span class="adv">${esc(L(TAGS.advanced))}</span>` : ""}</div>
+          <div class="meta"><span>${CUISINES[r.cuisine].flag} ${esc(L(CUISINES[r.cuisine]))}</span><span>⏱ ${r.minutes} ${esc(t("min"))}</span><span>${esc(yieldTxt(r, r.serves))}</span><span>🔥 ${round10(KCAL[r.id].perServing)} ${esc(t("kcal"))}${r.pieces ? " " + esc(t("each")) : ""}</span>${r.tags.includes("advanced") ? `<span class="adv">${esc(L(TAGS.advanced))}</span>` : ""}</div>
           ${miss}
         </div></article>`;
     }).join("");
@@ -350,7 +363,7 @@
   const NUM = "(?:\\d+(?:\\.\\d+)?(?:\\s?[½¼¾⅓⅔])?|[½¼¾⅓⅔])";
   const numRe = new RegExp(NUM + "(?:\\s?[–-]\\s?" + NUM + ")?", "g");
   const leadRe = new RegExp("^\\s*(" + NUM + ")");
-  const NOSCALE = /to taste|to serve|for salad|לפי הטעם|להגשה|לסלט/;
+  const NOSCALE = /^\s*(to taste|to serve|for salad|לפי הטעם|להגשה|לסלט)/;
   const parseNum = (s) => {
     const m = String(s).trim().match(/^(\d+(?:\.\d+)?)?\s?([½¼¾⅓⅔])?$/);
     return m && (m[1] || m[2]) ? (m[1] ? parseFloat(m[1]) : 0) + (m[2] ? FRAC[m[2]] : 0) : NaN;
@@ -366,7 +379,8 @@
   const round10 = (v) => (Math.round(v / 10) * 10).toLocaleString("en-US");
   const kcalLineHtml = (r) => {
     const k = KCAL[r.id];
-    return `🔥 ${esc(t("kcalLine", round10(k.perServing), round10(k.perServing * r.serves * scale), fmtServ(r.serves * scale)))}`;
+    const n = fmtServ(r.serves * scale), tot = round10(k.perServing * r.serves * scale);
+    return `🔥 ${esc(r.pieces ? t("kcalLinePieces", round10(k.perServing), tot, n, L(r.pieces)) : t("kcalLine", round10(k.perServing), tot, n))}`;
   };
   const fmtServ = (v) => { const q = Math.round(v * 2) / 2; return Number.isInteger(q) ? String(q) : (Math.floor(q) || "") + "½"; };
   // Whole items (eggs, garlic cloves, fillets...) are rounded to whole numbers when scaled.
@@ -427,11 +441,13 @@
   }
   function scaleResultHtml(r) {
     return scale !== 1
-      ? `<div class="sc-res">${esc(t("thatsPortions", fmtServ(r.serves * scale), round10(KCAL[r.id].perServing * r.serves * scale)))} <button class="link" id="sc-reset">${esc(t("reset"))}</button></div>`
+      ? `<div class="sc-res">${esc(r.pieces
+          ? t("thatsPieces", fmtServ(r.serves * scale), L(r.pieces), round10(KCAL[r.id].perServing * r.serves * scale))
+          : t("thatsPortions", fmtServ(r.serves * scale), round10(KCAL[r.id].perServing * r.serves * scale)))} <button class="link" id="sc-reset">${esc(t("reset"))}</button></div>`
       : "";
   }
   const stepsNoteHtml = (r) => scale !== 1
-    ? `<p class="steps-note">${esc(t("stepsNote", r.serves, Math.round(scale * 100) / 100))}</p>` : "";
+    ? `<p class="steps-note">${esc(r.pieces ? t("stepsNotePieces", r.serves, L(r.pieces), Math.round(scale * 100) / 100) : t("stepsNote", r.serves, Math.round(scale * 100) / 100))}</p>` : "";
   function scalerHtml(r) {
     const el = scalable(r);
     if (!el.length) return "";
@@ -440,7 +456,7 @@
     const base = leadNum(row[1]);
     const opts = el.map(([id]) => `<option value="${id}" ${id === scaleIng ? "selected" : ""}>${esc(ingName(id))}</option>`).join("");
     return `<div class="scaler">
-        <div class="sc-row"><span class="sc-lbl">👥 ${esc(t("servingsLbl"))}</span>
+        <div class="sc-row"><span class="sc-lbl">${r.pieces ? "🔢 " + esc(t("piecesLbl")) : "👥 " + esc(t("servingsLbl"))}</span>
           <div class="stepper"><button data-serv="-1" aria-label="−">−</button><b id="sc-serv">${fmtServ(r.serves * scale)}</b><button data-serv="1" aria-label="+">+</button></div></div>
         <div class="sc-row"><span class="sc-lbl">⚖️ ${esc(t("iHave"))}</span>
           <input id="sc-amt" type="number" inputmode="decimal" min="0" step="any" placeholder="${fmtNum(base * scale)}" aria-label="${esc(t("iHave"))}">
@@ -466,7 +482,7 @@
       <div class="hero">${imgTag(r, 1200, true)}</div>
       <div class="detail">
         <div class="title-row"><h2>${esc(L(r.title))}</h2>${heartBtn(r.id, "heart-lg")}</div>
-        <div class="meta"><span>${CUISINES[r.cuisine].flag} ${esc(L(CUISINES[r.cuisine]))}</span><span>⏱ ${r.minutes} ${esc(t("min"))}</span><span>👥 ${esc(t("serves", r.serves))}</span></div>
+        <div class="meta"><span>${CUISINES[r.cuisine].flag} ${esc(L(CUISINES[r.cuisine]))}</span><span>⏱ ${r.minutes} ${esc(t("min"))}</span><span>${esc(yieldTxt(r, r.serves))}</span></div>
         <div class="kcal-line" id="kcal-line">${kcalLineHtml(r)}</div>
         <div class="tags">${tags}</div>
         <p class="blurb">${esc(L(r.blurb))}</p>
