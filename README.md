@@ -6,7 +6,7 @@ A small, installable web app with healthy breakfast, lunch and dinner recipes in
 
 ## What it does
 - **Meal picker:** 🌅 Breakfast / ☀️ Lunch / 🌙 Dinner / 🥖 Baking / 🥨 Snacks at the top of the recipes tab.
-- **Recipes:** 52 healthy recipes from seven cuisines (some fit more than one meal), filterable by cuisine. Each comes with steps and a short "why it's healthy" note.
+- **Recipes:** 75 healthy recipes from twelve cuisines (some fit more than one meal), filterable by cuisine. Each comes with steps and a short "why it's healthy" note.
   - 🫒 **Mediterranean:** boiled eggs with Israeli salad, shakshuka, green shakshuka, ful, labneh, omelette, avocado and egg toast, scrambled eggs, overnight oats, oatmeal and a yogurt bowl
   - 🇯🇵 **Japanese:** grilled fish with miso soup and rice, natto rice, tamagoyaki
   - 🇨🇳 **Chinese:** millet congee, savory oat congee, tomato and egg stir-fry
@@ -93,5 +93,28 @@ Photos are hotlinked from **Wikimedia Commons** under their free licenses (CC0 /
 | Sabich | [Commons file](https://commons.wikimedia.org/wiki/File:Sabich.jpg) | Gilabrand (CC BY-SA 3.0) |
 | Cold soba | [Commons file](https://commons.wikimedia.org/wiki/File:Zaru_soba_by_spinachdip.jpg) | spinachdip (CC BY-SA 2.0) |
 | Chicken & barley soup | [Commons file](https://commons.wikimedia.org/wiki/File:Chicken_Soup_With_Kreplach.jpg) | Yoninah (CC BY 2.5); shows a version with kreplach |
+| Turkish breakfast plate (kahvaltı) | [Commons file](https://commons.wikimedia.org/wiki/File:Turkish_breakfast.jpg) | Wimmiden (CC BY-SA 4.0) |
+| Bircher muesli | [Commons file](https://commons.wikimedia.org/wiki/File:Home_prepared_yoghurt_and_muesli_with_berries.JPG) | Papathanasiouk (CC BY-SA 3.0) |
+| Huevos rancheros | [Commons file](https://commons.wikimedia.org/wiki/File:Huevos_Rancheros_%2811494813583%29.jpg) | Luca Nebuloni (CC BY 2.0) |
+| Oat & banana pancakes | [Commons file](https://commons.wikimedia.org/wiki/File:Vegan_Banana_Walnut_Pancakes_%284107494686%29.jpg) | Veganbaking.net (CC BY-SA 2.0) |
+| Masala oats | [Commons file](https://commons.wikimedia.org/wiki/File:MASALA_OATS.JPG) | Mkr.lines (CC BY-SA 4.0) |
+| Gyeran-bap (Korean egg rice) | [Commons file](https://commons.wikimedia.org/wiki/File:Ganjang-gyeran-bap_3.jpg) | 건강한 레시피 (CC BY 4.0) |
+| Kuku sabzi (Persian herb frittata) | [Commons file](https://commons.wikimedia.org/wiki/File:Kookoo-sabzi-3.JPG) | Aron (CC BY-SA 4.0) |
+| Buckwheat (kasha) with mushrooms & onion | [Commons file](https://commons.wikimedia.org/wiki/File:%D0%93%D1%80%D0%B5%D1%87%D0%BD%D0%B5%D0%B2%D0%B0%D1%8F_%D0%BA%D0%B0%D1%88%D0%B0.jpg) | Laitr Keiows (CC BY-SA 3.0) |
+| Green smoothie | [Commons file](https://commons.wikimedia.org/wiki/File:Green_smoothie.jpg) | Joanna Slodownik (CC BY 2.0) |
+| Tabbouleh | [Commons file](https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Tabbouleh.jpg) | cyclonebill (CC BY-SA 2.0) |
+| Fattoush | [Commons file](https://commons.wikimedia.org/wiki/File:Fattoush_1.JPG) | Miansari66 (CC0) |
+| Greek salad (horiatiki) | [Commons file](https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Gr%C3%A6sk_salat.jpg) | cyclonebill (CC BY-SA 2.0) |
+| Lentil salad with roasted pumpkin & feta | [Commons file](https://commons.wikimedia.org/wiki/File:Salade_de_lentilles,_potimarron_r%C3%B4ti_et_Feta.jpg) | Benoît Prieur (CC0) |
+| Quinoa & chickpea salad | [Commons file](https://commons.wikimedia.org/wiki/File:Summer_Quinoa_Salad_%28Vegan%29_%287475479352%29.jpg) | Jennifer from Vancouver (CC BY 2.0) |
+| Oven-baked falafel | [Commons file](https://commons.wikimedia.org/wiki/File:Baked_Falafel_%2837624379346%29.jpg) | A Healthier Michigan (CC BY-SA 2.0) |
+| Chicken burrito bowl | [Commons file](https://commons.wikimedia.org/wiki/File:Burrito_Bowl_-_La_Casa_Restaurant_-_Sarah_Stierch_-_2021-09-29.jpg) | Sarah Stierch (CC BY 4.0) |
+| Fresh spring rolls with peanut dip (gỏi cuốn) | [Commons file](https://commons.wikimedia.org/wiki/File:Spring_rolls_with_peanut_sauce.jpg) | T.Tseng (CC BY 2.0) |
+| Dal tadka | [Commons file](https://commons.wikimedia.org/wiki/File:Dal_Fry_Tadka,_Cumin_Rice,_Roasted_Papad_on_the_side.jpg) | Monali.mishra (CC BY-SA 4.0) |
+| Chicken larb (Thai minced chicken salad) | [Commons file](https://commons.wikimedia.org/wiki/File:LaoFood_LarbNeua.JPG) | Jpatokal (CC BY-SA 4.0); shows Lao beef larb |
+| Minestrone | [Commons file](https://commons.wikimedia.org/wiki/File:Minestrone_soup.jpg) | Katrin Morenz (CC BY-SA 2.0) |
+| Gazpacho | [Commons file](https://commons.wikimedia.org/wiki/File:Gazpacho_in_a_white_bowl.jpg) | E4024 (CC BY-SA 3.0) |
+| Asian chicken & cabbage salad | [Commons file](https://commons.wikimedia.org/wiki/File:Chinesechickensalad.jpg) | phototram (CC BY 2.0) |
+| Mercimek köftesi (lentil & bulgur patties) | [Commons file](https://commons.wikimedia.org/wiki/File:Mercimek_k%C3%B6ftesi.jpg) | E4024 (CC BY-SA 4.0) |
 
 The nutrition notes are general information, not medical advice.
