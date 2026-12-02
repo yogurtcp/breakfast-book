@@ -1,6 +1,6 @@
-# 🍳 Breakfast Book · ספר ארוחות בוקר
+# 🍳 Breakfast Book · ספר ארוחות בוקר · Книга завтраков
 
-A small, installable web app with healthy breakfast, lunch and dinner recipes in **English and Hebrew**.
+A small, installable web app with healthy breakfast, lunch and dinner recipes in **English, Hebrew and Russian**.
 
 **Live app:** https://yogurtcp.github.io/breakfast-book/
 
@@ -25,7 +25,7 @@ A small, installable web app with healthy breakfast, lunch and dinner recipes in
 - **Favorites:** tap ♡ on any recipe, filter by ♥ Favorites, and use 🎲 *Pick one for me* if you can't decide.
 - **At home:** tap the ingredients you have. Recipes then sort by what you can make now and show what's missing.
 - **Shopping list:** add a recipe's missing ingredients with one tap, check items off, then move bought items into "At home". You can also share the list.
-- **English ⇄ עברית** with a full right-to-left layout.
+- **English / עברית / Русский** from the language picker at the top, with a full right-to-left layout for Hebrew. The app starts in your phone's language.
 - **Installable (PWA)** and works offline after the first visit. Your data stays in your browser (localStorage).
 
 ## Install on your phone
@@ -34,7 +34,7 @@ A small, installable web app with healthy breakfast, lunch and dinner recipes in
 
 ## Editing recipes
 All recipe and ingredient data lives in [`data.js`](data.js). Each recipe ingredient row is
-`[ingredientId, quantityEN, quantityHE, optional?]`. When you change files, bump `VERSION` in `sw.js` and the `?v=` numbers in `index.html` so browsers and installed copies pick up the change.
+`[ingredientId, quantityEN, quantityHE, optional?]`. Russian text lives in [`ru.js`](ru.js), keyed by recipe and ingredient id, with Russian quantities looked up from the English quantity string (`RU_QTY`). A new recipe without a Russian entry falls back to English. When you change files, bump `VERSION` in `sw.js` and the `?v=` numbers in `index.html` so browsers and installed copies pick up the change.
 
 ## Photo credits
 Photos are hotlinked from **Wikimedia Commons** under their free licenses (CC0 / CC BY / CC BY-SA). The author of each photo is credited on its recipe page and in the app's ⓘ About screen, with a link to the original file page:

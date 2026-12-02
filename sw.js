@@ -1,5 +1,5 @@
 // Breakfast Book service worker: offline app shell + cached recipe photos.
-const VERSION = "v14";
+const VERSION = "v15";
 const SHELL = `bb-shell-${VERSION}`;
 const IMAGES = "bb-img-v1";
 const SHELL_FILES = [
@@ -8,6 +8,7 @@ const SHELL_FILES = [
   "styles.css",
   "app.js",
   "data.js",
+  "ru.js",
   "manifest.webmanifest",
   "icons/icon-192.png",
   "icons/icon-512.png",

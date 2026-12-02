@@ -2,6 +2,14 @@
 (() => {
   "use strict";
 
+  // Russian plurals: forms = [1, 2–4, 5+]; fractions ("1½") take the 2–4 form.
+  const ruPl = (n, forms) => {
+    const s = String(n);
+    if (/[½¼¾.,]/.test(s)) return forms[1];
+    const i = Math.abs(parseInt(s, 10)) || 0, d = i % 10, h = i % 100;
+    return d === 1 && h !== 11 ? forms[0] : d >= 2 && d <= 4 && (h < 12 || h > 14) ? forms[1] : forms[2];
+  };
+
   // ---------- UI strings ----------
   const T = {
     en: {
@@ -56,7 +64,7 @@
       movedN: (n) => `Moved ${n} to “At home”`,
       copied: "List copied", confirmClear: "Clear the whole shopping list?",
       install: "Install", aboutTitle: "About",
-      aboutBody: "Healthy breakfasts, lunches, dinners, baking and snacks from the Mediterranean, Japan, China, Korea, India, Turkey and Vietnam. They share the eating pattern that keeps coming out on top in nutrition research: vegetables, whole grains, legumes and soy, fish, eggs, nuts and plain dairy, with little added sugar. It's general information, not medical advice.",
+      aboutBody: "Healthy breakfasts, lunches, dinners, baking and snacks from the Mediterranean, Japan, China, Korea, India, Thailand, Vietnam, Turkey, Iran, Italy and Mexico. They share the eating pattern that keeps coming out on top in nutrition research: vegetables, whole grains, legumes and soy, fish, eggs, nuts and plain dairy, with little added sugar. It's general information, not medical advice.",
       installHow: "Install it: on Android/Chrome, use the Install button or the menu → “Install app”. On iPhone, open in Safari → Share → “Add to Home Screen”.",
       offline: "It works offline once it's opened. Your pantry and list are saved on this device only.",
       credits: "Photo credits (Wikimedia Commons)",
@@ -113,10 +121,67 @@
       movedN: (n) => `${n} הועברו ל״יש בבית״`,
       copied: "הרשימה הועתקה", confirmClear: "לנקות את כל רשימת הקניות?",
       install: "התקנה", aboutTitle: "אודות",
-      aboutBody: "ארוחות בוקר, צהריים וערב, אפייה ונשנושים בריאים מהים התיכון, יפן, סין, קוריאה, הודו, טורקיה וויטנאם. המשותף להן הוא דפוס התזונה שחוזר שוב ושוב כמוביל במחקרי תזונה: ירקות, דגנים מלאים, קטניות וסויה, דגים, ביצים, אגוזים ומוצרי חלב טבעיים, עם מעט סוכר מוסף. זה מידע כללי, לא ייעוץ רפואי.",
+      aboutBody: "ארוחות בוקר, צהריים וערב, אפייה ונשנושים בריאים מהים התיכון, יפן, סין, קוריאה, הודו, תאילנד, וייטנאם, טורקיה, איראן, איטליה ומקסיקו. המשותף להן הוא דפוס התזונה שחוזר שוב ושוב כמוביל במחקרי תזונה: ירקות, דגנים מלאים, קטניות וסויה, דגים, ביצים, אגוזים ומוצרי חלב טבעיים, עם מעט סוכר מוסף. זה מידע כללי, לא ייעוץ רפואי.",
       installHow: "התקנה: באנדרואיד/כרום, לחצו על כפתור ההתקנה או בתפריט ← ״התקנת אפליקציה״. באייפון, פתחו בספארי ← שיתוף ← ״הוסף למסך הבית״.",
       offline: "אחרי פתיחה ראשונה זה עובד גם בלי אינטרנט. מה שיש בבית ורשימת הקניות נשמרים רק במכשיר הזה.",
       credits: "קרדיט לתמונות (ויקישיתוף)",
+    },
+    ru: {
+      appTitle: "Книга завтраков",
+      tabRecipes: "Рецепты", tabPantry: "Есть дома", tabShopping: "Покупки",
+      recipesTitle: "Полезные завтраки",
+      mealBreakfast: "Завтрак", mealLunch: "Обед", mealDinner: "Ужин", mealBaking: "Выпечка", mealSnacks: "Перекусы",
+      title_breakfast: "Полезные завтраки", title_lunch: "Полезные обеды", title_dinner: "Полезные ужины",
+      title_baking: "Полезная выпечка", title_snacks: "Перекусы и намазки",
+      makes: (n, p) => `получится ${n} ${p}`, piecesLbl: "Получится", each: "за штуку",
+      kcalLinePieces: (p, tot, n, name) => `≈ ${p} ккал за штуку · ${tot} ккал всего (${n} ${name})`,
+      thatsPieces: (n, name, k) => `Получится примерно ${n} ${name} (≈ ${k} ккал всего).`,
+      stepsNotePieces: (n, name, f) => `Количества в шагах приготовления указаны на ${n} ${name}. Умножьте их на ${f}.`,
+      orUse: "или:",
+      recipesHintEmpty: "Отметьте во вкладке «Есть дома», что у вас есть, и рецепты отсортируются по тому, что можно приготовить прямо сейчас.",
+      recipesHint: (n) => `Отсортировано по тому, что можно приготовить из продуктов, которые есть дома (${n}).`,
+      all: "Все", canMake: "Можно приготовить", favorites: "Избранное",
+      favEmpty: "В избранном пока пусто. Нажмите ♡ на понравившемся рецепте, и он появится здесь.",
+      pickForMe: "🎲 Выбери за меня", favAdded: "Добавлено в избранное", favRemoved: "Удалено из избранного",
+      favLabel: "Избранное", everyday: "🛒 Из обычного супермаркета",
+      specialLbl: "в спецмагазине",
+      advancedNote: (list) => `Сложно найти в обычном израильском супермаркете: ${list}. Поищите в азиатском магазине, магазине здорового питания или закажите онлайн.`,
+      hasSwap: "В списке продуктов указана замена из супермаркета.",
+      optionalNote: (list) => `${list} может быть сложно найти, но это необязательно, можно обойтись без него.`,
+      ready: "Можно готовить", haveOf: (a, b) => `${a}/${b} есть дома`,
+      missingLbl: "Не хватает:", nothingMissing: "Всё есть ✓",
+      min: "мин", serves: (n) => `${n} ${ruPl(n, ["порция", "порции", "порций"])}`,
+      why: "Чем это полезно", ingredients: "Продукты", steps: "Приготовление",
+      tapToToggle: "нажмите, чтобы отметить, что есть",
+      servingsLbl: "Порции", iHave: "У меня есть", reset: "Сбросить",
+      thatsPortions: (n, k) => `Это примерно ${n} ${ruPl(n, ["порция", "порции", "порций"])} (≈ ${k} ккал всего).`,
+      kcal: "ккал",
+      kcalLine: (p, tot, n) => `≈ ${p} ккал на порцию · ${tot} ккал всего (${n} ${ruPl(n, ["порция", "порции", "порций"])})`,
+      kcalNote: "Калории — оценка по стандартным значениям для каждого продукта (в сыром или сухом весе). Калории необязательных продуктов показаны серым с + и не входят в общую сумму.",
+      stepsNote: (n, f) => `Количества в шагах приготовления указаны на ${n} ${ruPl(n, ["порцию", "порции", "порций"])}. Умножьте их на ${f}.`,
+      optional: "необязательно",
+      addMissing: (n) => `Добавить недостающее в список покупок (${n})`,
+      allAtHome: "Всё есть. Приятного аппетита! 🍳",
+      addedN: (n) => `Добавлено в список покупок: ${n}`,
+      addedOne: "Добавлено в список покупок", alreadyListed: "Уже в списке",
+      photo: "Фото", via: "из Викисклада",
+      pantryTitle: "Что у вас есть дома?",
+      pantryHint: "Отметьте всё, что есть. Вкладка рецептов использует это, чтобы найти, что можно приготовить.",
+      search: "Поиск продуктов…", selectedN: (n) => `Выбрано: ${n}`,
+      clearAll: "Очистить всё", staples: "Добавить основное (масло, соль, специи)",
+      shopTitle: "Список покупок",
+      shopHint: "Откройте рецепт и нажмите «Добавить недостающее» или добавьте что угодно ниже.",
+      addPlaceholder: "Добавить продукт…", add: "Добавить",
+      shopEmpty: "Список пуст.",
+      shopEmpty2: "Откройте рецепт, чтобы добавить то, чего не хватает.",
+      doneShopping: "Купил, перенести в «Есть дома»", share: "Поделиться списком", clearList: "Очистить список",
+      movedN: (n) => `Перенесено в «Есть дома»: ${n}`,
+      copied: "Список скопирован", confirmClear: "Очистить весь список покупок?",
+      install: "Установить", aboutTitle: "О приложении",
+      aboutBody: "Полезные завтраки, обеды, ужины, выпечка и перекусы из Средиземноморья, Японии, Китая, Кореи, Индии, Таиланда, Вьетнама, Турции, Ирана, Италии и Мексики. Их объединяет тот тип питания, который снова и снова оказывается лучшим в исследованиях: овощи, цельные злаки, бобовые и соя, рыба, яйца, орехи и натуральные молочные продукты, с минимумом добавленного сахара. Это общая информация, а не медицинский совет.",
+      installHow: "Как установить: на Android/Chrome нажмите кнопку «Установить» или меню → «Установить приложение». На iPhone откройте в Safari → «Поделиться» → «На экран „Домой“».",
+      offline: "После первого открытия работает и без интернета. Продукты и список покупок сохраняются только на этом устройстве.",
+      credits: "Авторы фотографий (Викисклад)",
     },
   };
 
@@ -129,7 +194,8 @@
 
   // ---------- State ----------
   const KEY = "breakfast-book:v1";
-  const defaultLang = (navigator.language || "en").toLowerCase().startsWith("he") ? "he" : "en";
+  const navLang = (navigator.language || "en").toLowerCase();
+  const defaultLang = navLang.startsWith("he") ? "he" : navLang.startsWith("ru") ? "ru" : "en";
   let state = { lang: defaultLang, tab: "recipes", filter: "all", meal: "breakfast", pantry: [], shopping: [], favs: [] };
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || "null");
@@ -145,12 +211,16 @@
   const t = (k, ...a) => { const v = T[state.lang][k]; return typeof v === "function" ? v(...a) : v; };
   const L = (obj) => obj[state.lang] || obj.en;
   const ingName = (id) => L(INGREDIENTS[id]);
+  // Name of the pieces a recipe makes ("muffins"); Russian stores [1, 2–4, 5+] forms.
+  const PN = (r, n) => { const v = L(r.pieces); return Array.isArray(v) ? ruPl(n, v) : v; };
+  // Quantity text for an ingredient row in the current language.
+  const qtyOf = (qen, qhe) => (state.lang === "he" ? qhe : state.lang === "ru" ? (RU_QTY[qen] || qen) : qen);
   const has = (id) => state.pantry.includes(id);
   const isFav = (id) => state.favs.includes(id);
   const MEALS = [["breakfast", "🌅", "mealBreakfast"], ["lunch", "☀️", "mealLunch"], ["dinner", "🌙", "mealDinner"],
     ["baking", "🥖", "mealBaking"], ["snacks", "🥨", "mealSnacks"]];
   // Baked goods count pieces ("makes 12 muffins", kcal each) instead of servings.
-  const yieldTxt = (r, n) => (r.pieces ? "🔢 " + t("makes", n, L(r.pieces)) : "👥 " + t("serves", n));
+  const yieldTxt = (r, n) => (r.pieces ? "🔢 " + t("makes", n, PN(r, n)) : "👥 " + t("serves", n));
   const inMeal = (r) => (r.meals || ["breakfast"]).includes(state.meal);
   const heartBtn = (id, cls) =>
     `<button class="${cls} ${isFav(id) ? "on" : ""}" data-fav="${id}" aria-pressed="${isFav(id)}" aria-label="${esc(t("favLabel"))}">${isFav(id) ? "♥" : "♡"}</button>`;
@@ -206,7 +276,7 @@
     document.documentElement.dir = state.lang === "he" ? "rtl" : "ltr";
     document.title = t("appTitle");
     $("#app-title").textContent = t("appTitle");
-    $("#lang-btn").textContent = state.lang === "he" ? "EN" : "עב";
+    $("#lang-sel").value = state.lang;
     $("#install-btn").textContent = t("install");
     document.querySelectorAll("[data-i]").forEach((el) => (el.textContent = t(el.dataset.i)));
     document.querySelectorAll(".tabbar button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));
@@ -289,7 +359,7 @@
     const groups = Object.keys(CATEGORIES).map((cat) => {
       const ids = Object.keys(INGREDIENTS)
         .filter((id) => INGREDIENTS[id].cat === cat)
-        .filter((id) => !q || INGREDIENTS[id].en.toLowerCase().includes(q) || INGREDIENTS[id].he.includes(q))
+        .filter((id) => !q || INGREDIENTS[id].en.toLowerCase().includes(q) || INGREDIENTS[id].he.includes(q) || INGREDIENTS[id].ru.toLowerCase().includes(q))
         .sort((a, b) => ingName(a).localeCompare(ingName(b), state.lang));
       if (!ids.length) return "";
       const toggles = ids.map((id) =>
@@ -363,7 +433,7 @@
   const NUM = "(?:\\d+(?:\\.\\d+)?(?:\\s?[½¼¾⅓⅔])?|[½¼¾⅓⅔])";
   const numRe = new RegExp(NUM + "(?:\\s?[–-]\\s?" + NUM + ")?", "g");
   const leadRe = new RegExp("^\\s*(" + NUM + ")");
-  const NOSCALE = /^\s*(to taste|to serve|for salad|לפי הטעם|להגשה|לסלט)/;
+  const NOSCALE = /^\s*(to taste|to serve|for salad|לפי הטעם|להגשה|לסלט|по вкусу|для подачи|для салата)/;
   const parseNum = (s) => {
     const m = String(s).trim().match(/^(\d+(?:\.\d+)?)?\s?([½¼¾⅓⅔])?$/);
     return m && (m[1] || m[2]) ? (m[1] ? parseFloat(m[1]) : 0) + (m[2] ? FRAC[m[2]] : 0) : NaN;
@@ -380,7 +450,7 @@
   const kcalLineHtml = (r) => {
     const k = KCAL[r.id];
     const n = fmtServ(r.serves * scale), tot = round10(k.perServing * r.serves * scale);
-    return `🔥 ${esc(r.pieces ? t("kcalLinePieces", round10(k.perServing), tot, n, L(r.pieces)) : t("kcalLine", round10(k.perServing), tot, n))}`;
+    return `🔥 ${esc(r.pieces ? t("kcalLinePieces", round10(k.perServing), tot, n, PN(r, n)) : t("kcalLine", round10(k.perServing), tot, n))}`;
   };
   const fmtServ = (v) => { const q = Math.round(v * 2) / 2; return Number.isInteger(q) ? String(q) : (Math.floor(q) || "") + "½"; };
   // Whole items (eggs, garlic cloves, fillets...) are rounded to whole numbers when scaled.
@@ -411,7 +481,7 @@
   function unitOf(row) {
     const [id, qen, qhe] = row;
     const strip = (s) => String(s).replace(leadRe, "").split(/[(,]/)[0].trim();
-    const u = state.lang === "he" ? strip(qhe) : strip(qen);
+    const u = strip(qtyOf(qen, qhe));
     return u || ingName(id);
   }
   let scale = 1, scaleIng = null;
@@ -430,7 +500,7 @@
   function ingsHtml(r) {
     return r.ingredients.map(([id, qen, qhe, opt]) => {
       const h = has(id);
-      const q = scaleQty(state.lang === "he" ? qhe : qen, scale, leadNum(qen), isCountable(qen));
+      const q = scaleQty(qtyOf(qen, qhe), scale, leadNum(qen), isCountable(qen));
       const cart = h ? "" : `<button class="cart-btn ${onList(id) ? "added" : ""}" data-cart="${id}" aria-label="Add to shopping list">${onList(id) ? "✓🛒" : "+🛒"}</button>`;
       return `<li><button class="ing-toggle ${h ? "have" : ""}" data-ing="${id}">
           <span class="dot">${h ? "✓" : ""}</span>
@@ -442,12 +512,12 @@
   function scaleResultHtml(r) {
     return scale !== 1
       ? `<div class="sc-res">${esc(r.pieces
-          ? t("thatsPieces", fmtServ(r.serves * scale), L(r.pieces), round10(KCAL[r.id].perServing * r.serves * scale))
+          ? t("thatsPieces", fmtServ(r.serves * scale), PN(r, fmtServ(r.serves * scale)), round10(KCAL[r.id].perServing * r.serves * scale))
           : t("thatsPortions", fmtServ(r.serves * scale), round10(KCAL[r.id].perServing * r.serves * scale)))} <button class="link" id="sc-reset">${esc(t("reset"))}</button></div>`
       : "";
   }
   const stepsNoteHtml = (r) => scale !== 1
-    ? `<p class="steps-note">${esc(r.pieces ? t("stepsNotePieces", r.serves, L(r.pieces), Math.round(scale * 100) / 100) : t("stepsNote", r.serves, Math.round(scale * 100) / 100))}</p>` : "";
+    ? `<p class="steps-note">${esc(r.pieces ? t("stepsNotePieces", r.serves, PN(r, r.serves), Math.round(scale * 100) / 100) : t("stepsNote", r.serves, Math.round(scale * 100) / 100))}</p>` : "";
   function scalerHtml(r) {
     const el = scalable(r);
     if (!el.length) return "";
@@ -583,12 +653,6 @@
     if (el.dataset.remove) { state.shopping.splice(+el.dataset.remove, 1); save(); render(); return; }
 
     switch (el.id) {
-      case "lang-btn": {
-        state.lang = state.lang === "he" ? "en" : "he"; save(); render();
-        if (openRecipeId) refreshRecipe();
-        else if (aboutOpen) { const p = $(".sheet-panel"), top = p.scrollTop; openAbout(false); p.scrollTop = top; }
-        break;
-      }
       case "about-btn": openAbout(); break;
       case "pick-one": {
         const favs = RECIPES.filter((r) => isFav(r.id) && inMeal(r));
@@ -612,6 +676,12 @@
   });
 
   document.addEventListener("change", (e) => {
+    if (e.target.id === "lang-sel") {
+      state.lang = e.target.value; save(); render();
+      if (openRecipeId) refreshRecipe();
+      else if (aboutOpen) { const p = $(".sheet-panel"), top = p.scrollTop; openAbout(false); p.scrollTop = top; }
+      return;
+    }
     if (e.target.id === "sc-ing") { scaleIng = e.target.value; refreshRecipe(); return; }
     if (e.target.dataset.shop !== undefined) {
       const s = state.shopping[+e.target.dataset.shop];
@@ -646,7 +716,7 @@
     const val = $("#add-input").value.trim();
     if (!val) return;
     const id = Object.keys(INGREDIENTS).find((k) =>
-      INGREDIENTS[k].en.toLowerCase() === val.toLowerCase() || INGREDIENTS[k].he === val);
+      INGREDIENTS[k].en.toLowerCase() === val.toLowerCase() || INGREDIENTS[k].he === val || INGREDIENTS[k].ru.toLowerCase() === val.toLowerCase());
     if (id) addToShopping([id]);
     else { state.shopping.push({ key: "t:" + Date.now(), text: val, from: [], done: false }); save(); }
     render();
