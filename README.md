@@ -6,7 +6,7 @@ A small, installable web app with healthy breakfast, lunch and dinner recipes in
 
 ## What it does
 - **Meal picker:** 🌅 Breakfast / ☀️ Lunch / 🌙 Dinner / 🥖 Baking / 🥨 Snacks at the top of the recipes tab.
-- **Recipes:** 75 healthy recipes from twelve cuisines (some fit more than one meal), filterable by cuisine. Each comes with steps and a short "why it's healthy" note.
+- **Recipes:** 102 healthy recipes from twelve cuisines (some fit more than one meal), filterable by cuisine. Each comes with steps and a short "why it's healthy" note.
   - 🫒 **Mediterranean:** boiled eggs with Israeli salad, shakshuka, green shakshuka, ful, labneh, omelette, avocado and egg toast, scrambled eggs, overnight oats, oatmeal and a yogurt bowl
   - 🇯🇵 **Japanese:** grilled fish with miso soup and rice, natto rice, tamagoyaki
   - 🇨🇳 **Chinese:** millet congee, savory oat congee, tomato and egg stir-fry
@@ -116,5 +116,32 @@ Photos are hotlinked from **Wikimedia Commons** under their free licenses (CC0 /
 | Gazpacho | [Commons file](https://commons.wikimedia.org/wiki/File:Gazpacho_in_a_white_bowl.jpg) | E4024 (CC BY-SA 3.0) |
 | Asian chicken & cabbage salad | [Commons file](https://commons.wikimedia.org/wiki/File:Chinesechickensalad.jpg) | phototram (CC BY 2.0) |
 | Mercimek köftesi (lentil & bulgur patties) | [Commons file](https://commons.wikimedia.org/wiki/File:Mercimek_k%C3%B6ftesi.jpg) | E4024 (CC BY-SA 4.0) |
+| Moroccan chicken tagine with lemon & olives | [Commons file](https://commons.wikimedia.org/wiki/File:Moroccan_food-Chicken_tagine_with_preserved_lemons_and_olives-01.jpg) | Foodista (CC BY 2.0) |
+| Stuffed peppers with meat & rice | [Commons file](https://commons.wikimedia.org/wiki/File:Dollma,Speca_te_mbushur_me_mish_dhe_oriz.jpg) | Kkushta (CC BY-SA 4.0) |
+| İmam bayıldı (stuffed baked eggplant) | [Commons file](https://commons.wikimedia.org/wiki/File:Imam_bay%C4%B1ld%C4%B1.jpg) | E4024 (CC BY-SA 4.0) |
+| Whole-wheat pasta with broccoli pesto | [Commons file](https://commons.wikimedia.org/wiki/File:Whole_Wheat_Pasta_with_Broccoli_Pesto_%282792959651%29.jpg) | Kari Sullivan (CC BY 2.0) |
+| Chicken cacciatore | [Commons file](https://commons.wikimedia.org/wiki/File:Chicken_cacciatore.jpg) | Chris Bennett (CC BY 2.0) |
+| Chicken fajitas | [Commons file](https://commons.wikimedia.org/wiki/File:Chicken_fajitas.jpg) | jeffreyw (CC BY 2.0) |
+| Chili with beans | [Commons file](https://commons.wikimedia.org/wiki/File:Chili_con_carne_%284431800858%29.jpg) | cyclonebill (CC BY-SA 2.0) |
+| Pad kra pao (Thai basil chicken) | [Commons file](https://commons.wikimedia.org/wiki/File:Daging_Pad_Kra_Pao.jpg) | Mdsheth1986 (CC BY-SA 4.0); shows beef version |
+| Kung pao chicken | [Commons file](https://commons.wikimedia.org/wiki/File:Kung-pao-shanghai.jpg) | Steven G. Johnson (CC BY-SA 3.0) |
+| Egg & vegetable fried rice | [Commons file](https://commons.wikimedia.org/wiki/File:Fried_Rice_1_%28Eggs_&_Vegetables%29.jpg) | Gary Dee (CC BY-SA 4.0) |
+| Oyakodon (chicken & egg rice bowl) | [Commons file](https://commons.wikimedia.org/wiki/File:Oyakodon_003.jpg) | Ocdp (CC0) |
+| Nikujaga (Japanese beef & potato stew) | [Commons file](https://commons.wikimedia.org/wiki/File:Nikujaga_by_Takeshi_aka_Momotaro.jpg) | Takeshi aka. Momotaro (CC BY 2.0) |
+| Bulgogi lettuce wraps | [Commons file](https://commons.wikimedia.org/wiki/File:Korean.cuisine-Bulgogi-01.jpg) | ayustety (CC BY-SA 2.0) |
+| North Indian chicken curry | [Commons file](https://commons.wikimedia.org/wiki/File:Chicken_Curry_North_Indian_Style.jpg) | Deepti135 (CC BY-SA 4.0) |
+| Aloo gobi (spiced cauliflower & potato) | [Commons file](https://commons.wikimedia.org/wiki/File:Vegan_Aloo_Gobi_%286971515438%29.jpg) | Jennifer from Vancouver (CC BY 2.0) |
+| Whole-wheat pita | [Commons file](https://commons.wikimedia.org/wiki/File:Homemade_pitas_%285029847867%29.jpg) | jeffreyw (CC BY 2.0) |
+| Homemade granola | [Commons file](https://commons.wikimedia.org/wiki/File:Homemade_granola_%2812272245254%29.jpg) | Karen and Brad Emerson (CC BY 2.0) |
+| Apple & oat crumble | [Commons file](https://commons.wikimedia.org/wiki/File:Vegan_apple_crumble_%288293111737%29.jpg) | Suzette (CC BY 2.0) |
+| Black bean brownies | [Commons file](https://commons.wikimedia.org/wiki/File:Black_bean_Brownies_%2834470711140%29.jpg) | A Healthier Michigan (CC BY-SA 2.0) |
+| Baked apples with walnuts & cinnamon | [Commons file](https://commons.wikimedia.org/wiki/File:Baked_apples_01.JPG) | Andrey Korzun (CC BY-SA 4.0) |
+| Lahmacun (thin meat flatbread) | [Commons file](https://commons.wikimedia.org/wiki/File:Armenian_lahmacun_%281%29.JPG) | Benoît Prieur (CC0) |
+| Tzatziki | [Commons file](https://commons.wikimedia.org/wiki/File:Tzatziki_meze_or_appetizer,_also_used_as_a_sauce.jpg) | Nikodem Nijaki (CC BY-SA 3.0) |
+| Muhammara (roasted pepper & walnut dip) | [Commons file](https://commons.wikimedia.org/wiki/File:Muhammara.jpg) | Bazel (Public domain) |
+| Smashed cucumber salad (pai huang gua) | [Commons file](https://commons.wikimedia.org/wiki/File:Pine_and_Crane_DTLA_-_smashed_cucumber_salad.jpg) | Benoît Prieur (CC0) |
+| Guacamole | [Commons file](https://commons.wikimedia.org/wiki/File:Guacamole_IMGP1256.jpg) | Nikodem Nijaki (CC BY-SA 3.0) |
+| Matbucha | [Commons file](https://commons.wikimedia.org/wiki/File:Matboha.jpg) | Chubbychef (CC BY-SA 4.0) |
+| Stovetop popcorn with za'atar or paprika | [Commons file](https://commons.wikimedia.org/wiki/File:Bowl_of_Popcorn_%28Unsplash%29.jpg) | Alex Munsell (CC0) |
 
 The nutrition notes are general information, not medical advice.
